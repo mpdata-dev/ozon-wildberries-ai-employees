@@ -44,6 +44,8 @@ def telegram_server():
 def shop(tmp_path, monkeypatch, telegram_server, calculation):
     """Нанятый сотрудник с учебными кабинетами и поддельным Telegram."""
     monkeypatch.setenv("PYTHONPATH", str(TESTS / "fakes"))
+    # Учебный кабинет пишет по-русски, а Windows без этого берёт cp1252. Настоящий ставит UTF-8 сам.
+    monkeypatch.setenv("PYTHONUTF8", "1")
     monkeypatch.setenv("FAKE_SERVERS", str(CACHE / f"sales-drop-{sales_drop.COMMIT}" / "tests"))
     monkeypatch.setenv("FAKE_LOG", str(tmp_path / "calls.jsonl"))
     monkeypatch.setenv("TELEGRAM_API_URL", telegram_server.url)
