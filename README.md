@@ -1,4 +1,4 @@
-<a href="#нанять">
+<a href="https://github.com/mpdata-dev/ozon-wildberries-ai-employees#нанять">
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/cover-phone-dark-still.webp">
   <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="docs/cover-phone-light-still.webp">
@@ -16,14 +16,14 @@
 <p align="center">Первый сотрудник, <b>утренний аналитик</b>, уже на работе. Кого нанять следующим, <a href="https://github.com/mpdata-dev/ozon-wildberries-ai-employees/issues">скажите нам</a>.</p>
 
 <p align="center">
-  <a href="#сначала-посмотрите">Посмотреть пример</a> &nbsp;·&nbsp;
-  <a href="#как-проходит-его-утро">Как он работает</a> &nbsp;·&nbsp;
-  <a href="#что-он-пишет">Что пишет</a> &nbsp;·&nbsp;
-  <a href="#ключи">Ключи</a> &nbsp;·&nbsp;
-  <a href="#сколько-это-стоит">Сколько стоит</a>
+  <a href="https://github.com/mpdata-dev/ozon-wildberries-ai-employees#сначала-посмотрите">Посмотреть пример</a> &nbsp;·&nbsp;
+  <a href="https://github.com/mpdata-dev/ozon-wildberries-ai-employees#как-проходит-его-утро">Как он работает</a> &nbsp;·&nbsp;
+  <a href="https://github.com/mpdata-dev/ozon-wildberries-ai-employees#что-он-пишет">Что пишет</a> &nbsp;·&nbsp;
+  <a href="https://github.com/mpdata-dev/ozon-wildberries-ai-employees#ключи">Ключи</a> &nbsp;·&nbsp;
+  <a href="https://github.com/mpdata-dev/ozon-wildberries-ai-employees#сколько-это-стоит">Сколько стоит</a>
 </p>
 
-<a href="#нанять">
+<a href="https://github.com/mpdata-dev/ozon-wildberries-ai-employees#нанять">
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/plate-phone-dark.webp">
   <source media="(max-width: 600px)" srcset="docs/plate-phone-light.webp">
@@ -50,7 +50,7 @@
 
 ## Сначала посмотрите
 
-Ключи для этого не нужны. Вставьте строку в «Терминал» на Mac, и он покажет сводку учебного магазина:
+Ключи для этого не нужны. Вставьте строку в «Терминал» на Mac, и он покажет пример сводки:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/mpdata-dev/ozon-wildberries-ai-employees/main/hire.sh | bash -s demo
@@ -60,16 +60,16 @@ curl -fsSL https://raw.githubusercontent.com/mpdata-dev/ozon-wildberries-ai-empl
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/demo-phone-dark.webp">
   <source media="(max-width: 600px)" srcset="docs/demo-phone-light.webp">
   <source media="(prefers-color-scheme: dark)" srcset="docs/demo-dark.webp">
-  <img src="docs/demo-light.webp" width="100%" alt="Окно «Терминал», учебный магазин, товары и цифры выдуманы. Плед вязаный: за неделю заказали на 210 240 ₽ меньше. Возможная причина: товар кончился. Сделать сегодня: узнайте, когда приедет поставка.">
+  <img src="docs/demo-light.webp" width="100%" alt="Окно «Терминал», пример. Плед вязаный: за неделю заказали на 210 240 ₽ меньше. Возможная причина: товар кончился. Сделать сегодня: узнайте, когда приедет поставка.">
 </picture>
 
-Строка поставит саму программу и `uv`, который её запускает. Расписание не включит.
+Строка поставит саму программу и `uv`, который её запускает.
 
 <img src="docs/day-2.svg" width="100%" alt="">
 
 ## Нанять
 
-Сначала возьмите [ключи](#ключи): токен Wildberries или ключ Ozon и бота в Telegram. Ни сервера, ни таблиц, ни ещё одного кабинета не нужно. Потом вставьте в «Терминал» на Mac:
+Сначала возьмите [ключи](https://github.com/mpdata-dev/ozon-wildberries-ai-employees#ключи): токен Wildberries или ключ Ozon и бота в Telegram. Потом вставьте в «Терминал» на Mac:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/mpdata-dev/ozon-wildberries-ai-employees/main/hire.sh | bash
@@ -99,7 +99,7 @@ curl -fsSL https://raw.githubusercontent.com/mpdata-dev/ozon-wildberries-ai-empl
   <img src="docs/how-light.webp" width="100%" alt="Пример, четыре шага. Сравнивает две недели магазина: 415 заказов и 316. Находит, что просело: плед, −210 240 ₽. Смотрит, что с ним случилось: остаток 0 штук, цена та же, реклама идёт, отмены как обычно. Пишет, что сделать сегодня.">
 </picture>
 
-Ему не надоедает: он каждый день проверяет все товары, даже если их сотни. Берёт семь полных дней до вчера и семь предыдущих, а по шести неделям до них видит, какая неделя для вас обычная. На Ozon смотрит остатки, цену и рекламу, на Wildberries ещё переходы, корзину, размеры и отмены.
+Он каждый день проверяет все товары, даже если их сотни. Берёт семь полных дней до вчера и семь предыдущих, а по шести неделям до них видит, какая неделя для вас обычная. На Ozon смотрит остатки, цену и рекламу, на Wildberries ещё переходы, корзину, размеры и отмены.
 
 Если в 9:00 ноутбук спал, сводка придёт в течение часа после включения.
 
@@ -140,8 +140,6 @@ curl -fsSL https://raw.githubusercontent.com/mpdata-dev/ozon-wildberries-ai-empl
 > **Сделать сегодня:** откройте карточку как покупатель, проверьте цену со скидкой WB и свежие отзывы.
 
 </details>
-
-Примеры учебные: товары и цифры выдуманы.
 
 <img src="docs/day-5.svg" width="100%" alt="">
 
@@ -186,11 +184,11 @@ curl -fsSL https://raw.githubusercontent.com/mpdata-dev/ozon-wildberries-ai-empl
 
 Напишите [@BotFather](https://t.me/BotFather) команду `/newbot`, он пришлёт токен. Потом напишите своему новому боту любое слово, и программа сама найдёт чат.
 
-Лицо для бота лежит в [`docs/avatar.png`](docs/avatar.png), его ставит команда `/setuserpic`.
+Фото профиля для бота лежит в [`docs/avatar.png`](docs/avatar.png), его меняет команда `/setuserpic`.
 
 </details>
 
-**Цены конкурентов, по желанию.** Данные даёт наш сервис [MPData](https://mpdata.dev/?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-ai-employees). Бесплатно 1 000 кредитов в месяц, без карты. Одна сводка берёт 1–3, так что хватит на каждое утро.
+**Цены конкурентов, по желанию.** Данные даёт наш сервис [MPData](https://mpdata.dev/?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-ai-employees). 1 000 кредитов в месяц бесплатно, без карты. Одна сводка берёт 1–3.
 
 <img src="docs/day-6.svg" width="100%" alt="">
 
@@ -203,7 +201,7 @@ curl -fsSL https://raw.githubusercontent.com/mpdata-dev/ozon-wildberries-ai-empl
   <img src="docs/rules-light.webp" width="100%" alt="Смотрит, но не трогает. Читает заказы, остатки, цены и рекламу. Не меняет цены, ставки, карточки и поставки.">
 </picture>
 
-Программа вызывает только чтение из [короткого списка](https://github.com/mpdata-dev/wb-ozon-seller-analyst/blob/main/hooks/allow_reads.py), всё остальное отклоняет.
+Программа работает только на чтение, вот [список разрешённых вызовов](https://github.com/mpdata-dev/wb-ozon-seller-analyst/blob/main/hooks/allow_reads.py).
 
 <img src="docs/day-7.svg" width="100%" alt="">
 
@@ -211,7 +209,7 @@ curl -fsSL https://raw.githubusercontent.com/mpdata-dev/ozon-wildberries-ai-empl
 
 | Команда | Что будет |
 |---|---|
-| <img src="docs/mood-demo.webp" width="54" alt="" align="middle">&nbsp; `morning-analyst demo` | покажет сводку учебного магазина |
+| <img src="docs/mood-demo.webp" width="54" alt="" align="middle">&nbsp; `morning-analyst demo` | покажет пример сводки |
 | <img src="docs/mood-now.webp" width="54" alt="" align="middle">&nbsp; `morning-analyst now` | пришлёт сводку сейчас |
 | <img src="docs/mood-pause.webp" width="54" alt="" align="middle">&nbsp; `morning-analyst pause` | поставит на паузу, например на отпуск |
 | <img src="docs/mood-resume.webp" width="54" alt="" align="middle">&nbsp; `morning-analyst resume` | снимет с паузы |
@@ -228,7 +226,7 @@ curl -fsSL https://raw.githubusercontent.com/mpdata-dev/ozon-wildberries-ai-empl
 
 ## Сколько это стоит
 
-Программа бесплатная, платных частей в ней нет.
+Программа бесплатная.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/cost-phone-dark.webp">
@@ -246,7 +244,7 @@ curl -fsSL https://raw.githubusercontent.com/mpdata-dev/ozon-wildberries-ai-empl
 
 Запускает его планировщик системы раз в час, с выбранного времени до 21:00. Первый удачный запуск присылает сводку, остальные видят, что она ушла, и ничего не делают. Если Telegram не ответил, она уйдёт в следующий час.
 
-- В Wildberries и Ozon уходят запросы с вашими ключами. Их отправляет открытая программа [marketplaces-mcp-ru](https://github.com/ilyautov/marketplaces-mcp-ru) Ильи Утова, версия закреплена.
+- В Wildberries и Ozon уходят запросы с вашими ключами. Их отправляет открытая программа [marketplaces-mcp-ru](https://github.com/ilyautov/marketplaces-mcp-ru) Ильи Утова.
 - В Telegram уходит сводка.
 - В MPData, если вы ввели ключ, уходят название и артикул товара.
 - В Claude, если вы согласились, уходят сводка и числа по товару. Ключей он не видит.
@@ -264,7 +262,7 @@ curl -fsSL https://raw.githubusercontent.com/mpdata-dev/ozon-wildberries-ai-empl
 
 Лицензия [MIT](LICENSE), авторы и источники в [THIRD_PARTY.md](THIRD_PARTY.md).
 
-<a href="#нанять">
+<a href="https://github.com/mpdata-dev/ozon-wildberries-ai-employees#нанять">
 <picture>
   <source media="(max-width: 600px)" srcset="docs/bye-phone.webp">
   <img src="docs/bye.webp" width="100%" alt="Наймите его сегодня, завтра в 9:00 он уже на работе">
@@ -272,7 +270,5 @@ curl -fsSL https://raw.githubusercontent.com/mpdata-dev/ozon-wildberries-ai-empl
 </a>
 
 <p align="center">Хотите разобрать падение подробнее? Спросите <a href="https://github.com/mpdata-dev/wb-ozon-seller-analyst">плагин для Claude Code</a>: расчёт тот же, но потеря каждого главного товара разложена по частям.</p>
-
-<p align="center">Хорошего дня и удачных продаж!</p>
 
 <p align="center"><sub>AI employees for Ozon and Wildberries sellers: a morning sales digest in Telegram, runs on your own computer.</sub></p>

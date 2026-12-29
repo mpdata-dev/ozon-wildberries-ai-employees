@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # Нанять утреннего аналитика на macOS и Linux:
 #   curl -fsSL https://raw.githubusercontent.com/mpdata-dev/ozon-wildberries-ai-employees/main/hire.sh | bash
-# Посмотреть сводку учебного магазина, без ключей:
+# Посмотреть пример сводки, без ключей:
 #   curl -fsSL https://raw.githubusercontent.com/mpdata-dev/ozon-wildberries-ai-employees/main/hire.sh | bash -s demo
 #
 # Что делает:
 #   1. Ставит uv, если его нет: https://docs.astral.sh/uv/
 #   2. Ставит программу morning-analyst.
 #   3. Запускает наём: спрашивает ключи, шлёт пробную сводку, ставит расписание.
-#      С demo вместо этого печатает учебную сводку и ничего не настраивает.
+#      С demo вместо этого печатает пример сводки и ничего не настраивает.
 set -euo pipefail
 
 GITHUB="${GITHUB_SERVER_URL:-https://github.com}"

@@ -141,14 +141,16 @@ def supply_news(shop, analysis):
             f" примерно на {days_text(row['дней'])}."
         )
         cause = Cause(
-            f"уходит {demand} шт. в день, запас кончается.",
+            f"Уходит {demand} шт. в день, запас кончается.",
             "оформите поставку или проверьте, что она уже едет.",
+            is_found=False,
         )
     else:
         headline = f"{title}: на складе 0 штук."
         cause = Cause(
-            "товар раскупили, поэтому завтра заказов может не быть.",
+            "Товар раскупили, поэтому завтра заказов может не быть.",
             f"{SOLD_OUT_ACTION}. Обычно заказывают {demand} шт. в день.",
+            is_found=False,
         )
     summary = f"Заказы на {shop} в обычных пределах: {_shop_week(analysis)}."
     return News(shop, 0, headline, summary, cause)

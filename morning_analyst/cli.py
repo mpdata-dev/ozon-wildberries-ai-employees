@@ -55,10 +55,10 @@ def demo(_workplace):
         message = training_brief()
     except httpx.HTTPError as error:
         sys.exit(
-            f"Учебный магазин не скачался с GitHub ({type(error).__name__})."
-            " Проверьте интернет и повторите команду."
+            f"Не удалось скачать пример с GitHub ({type(error).__name__})."
+            " Проверьте подключение к интернету и попробуйте ещё раз."
         )
-    print("Учебный магазин: товары и цифры выдуманы.\n")
+    print("Пример\n")
     print(message)
     print("\nПо вашему магазину такая сводка придёт в Telegram. Нанять: morning-analyst hire")
 
@@ -76,7 +76,10 @@ def hire(workplace):
     try:
         sales_drop.load(workplace.root)
     except httpx.HTTPError as error:
-        sys.exit(f"Не скачался расчёт с GitHub ({type(error).__name__}). Запустите hire ещё раз.")
+        sys.exit(
+            f"Не удалось скачать расчёт с GitHub ({type(error).__name__})."
+            " Проверьте подключение к интернету и запустите hire ещё раз."
+        )
     print()
     send_now(workplace)
     try:
@@ -98,7 +101,9 @@ def send_now(workplace):
     print(f"\n{message}\n")
     if outcome is Outcome.NOT_DELIVERED:
         reason = workplace.last_record()["notes"]
-        sys.exit(f"{reason}.\nПроверьте токен бота и связь, потом: morning-analyst now")
+        sys.exit(
+            f"{reason}.\nПроверьте токен бота и подключение к интернету, потом: morning-analyst now"
+        )
     print("Отправлено в Telegram.")
 
 
@@ -223,9 +228,9 @@ def _confirms(question):
 
 
 COMMANDS = {
-    "demo": (demo, "показать сводку учебного магазина, без ключей"),
+    "demo": (demo, "показать пример сводки, без ключей"),
     "hire": (hire, "нанять или сменить ключи и время"),
-    "now": (send_now, "прислать пробную сводку сейчас"),
+    "now": (send_now, "прислать сводку сейчас"),
     "pause": (pause, "поставить на паузу"),
     "resume": (resume, "снять с паузы"),
     "fire": (fire, "уволить: убрать расписание, ключи и сводки"),
