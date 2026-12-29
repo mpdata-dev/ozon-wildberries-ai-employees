@@ -190,7 +190,7 @@ curl -fsSL https://raw.githubusercontent.com/mpdata-dev/ozon-wildberries-ai-empl
 
 </details>
 
-**Цены конкурентов, по желанию.** Данные даёт наш сервис [mpdata](https://mpdata.dev/?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-ai-employees). Бесплатно 1 000 кредитов в месяц, карта не нужна. Одна сводка берёт 1–3, так что хватит на каждое утро.
+**Цены конкурентов, по желанию.** Данные даёт наш сервис [mpdata](https://mpdata.dev/?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-ai-employees). Бесплатно 1 000 кредитов в месяц, без карты. Одна сводка берёт 1–3, так что хватит на каждое утро.
 
 <img src="docs/day-6.svg" width="100%" alt="">
 
