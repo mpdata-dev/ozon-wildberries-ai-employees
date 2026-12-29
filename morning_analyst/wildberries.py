@@ -325,7 +325,7 @@ def _broken_part_cause(row, findings):
             "откройте карточку как покупатель, проверьте цену, отзывы и срок доставки."
             " Цену пока не меняйте.",
             maybe_outside=True,
-            is_found=False,
+            explains_fall=False,
         )
     causes = {OPENS: _opens_cause, ORDERS_PER_OPEN: _orders_cause, UNIT_PRICE: _price_cause}
     return causes[broken[0]](row, findings)
@@ -431,7 +431,7 @@ def _cancels_news(analysis, week):
         Cause(
             "Почему отменяют, программам кабинет не показывает.",
             "посмотрите в кабинете причины отмен, срок доставки и свежие отзывы на товар.",
-            is_found=False,
+            explains_fall=False,
         ),
         checked=["заказы", "отмены"],
     )

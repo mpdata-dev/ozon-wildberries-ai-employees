@@ -26,13 +26,13 @@ class Cause:
     """Возможная причина и дело на сегодня.
 
     maybe_outside: в кабинете поломки не видно, есть смысл посмотреть цены конкурентов.
-    is_found: False, если причины падения не видно или падения нет.
+    explains_fall: текст называет возможную причину падения, перед ним пишем «Возможная причина:».
     """
 
     text: str
     action: str
     maybe_outside: bool = False
-    is_found: bool = True
+    explains_fall: bool = True
 
 
 @dataclass
@@ -142,7 +142,7 @@ def _news_block(news, is_main):
 
 
 def _cause_text(cause):
-    return f"Возможная причина: {cause.text}" if cause.is_found else cause.text
+    return f"Возможная причина: {cause.text}" if cause.explains_fall else cause.text
 
 
 def _unread_blocks(unread, will_retry):

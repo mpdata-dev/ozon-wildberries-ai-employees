@@ -390,5 +390,5 @@ def _unknown_cause(row, days):
         "откройте карточку как покупатель, проверьте цену, свежие отзывы и срок доставки."
         " Цену пока не меняйте.",
         maybe_outside=True,
-        is_found=False,
+        explains_fall=False,
     )
