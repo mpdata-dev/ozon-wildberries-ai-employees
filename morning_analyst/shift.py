@@ -175,7 +175,7 @@ def _add_rivals(news, key):
     try:
         found = rivals.compare(news.shop, news.title, news.product_id, key)
     except httpx.HTTPError as error:
-        log.warning("mpdata: %s", type(error).__name__)
+        log.warning("MPData: %s", type(error).__name__)
         found = None
     if found:
         news.cause = replace(news.cause, text=f"{news.cause.text} {found}")

@@ -195,10 +195,10 @@ def _find_chat(token):
 
 
 def _ask_extras(keys, settings, workplace):
-    print("\nЦены конкурентов из mpdata, нашего сервиса: 1 000 кредитов в месяц бесплатно,")
+    print("\nЦены конкурентов из MPData, нашего сервиса: 1 000 кредитов в месяц бесплатно,")
     print("без карты. Ключ: https://app.mpdata.dev/keys?new=1. Не нужны, нажмите Enter.")
     old = workplace.keys().get("mpdata_key")
-    keys["mpdata_key"] = _ask_secret("Ключ mpdata", old)
+    keys["mpdata_key"] = _ask_secret("Ключ MPData", old)
 
     claude = shutil.which("claude")
     question = "\nЕсть Claude Code. Пусть поясняет сводку? Ему уйдут её числа и названия товаров."

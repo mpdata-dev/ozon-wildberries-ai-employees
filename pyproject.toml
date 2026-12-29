@@ -6,7 +6,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "THIRD_PARTY.md"]
 requires-python = ">=3.11"
-authors = [{ name = "mpdata", email = "support@mpdata.dev" }]
+authors = [{ name = "MPData", email = "support@mpdata.dev" }]
 keywords = ["ozon", "wildberries", "ai-employees", "telegram", "seller", "аналитика", "продажи"]
 dependencies = [
     # Доступ к кабинетам. Версия закреплена: под неё составлен список разрешённых вызовов.

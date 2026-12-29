@@ -1,4 +1,4 @@
-"""Цены конкурентов в поиске из mpdata, нашего сервиса. Только если в кабинете причины не видно."""
+"""Цены конкурентов в поиске из MPData, нашего сервиса. Только если в кабинете причины не видно."""
 
 import os
 
@@ -19,7 +19,7 @@ def compare(shop, title, product_id, key):
     """Говорит, сколько товаров из первых в поиске дешевле вашего. None, если сравнить не с чем.
 
     Raises:
-        httpx.HTTPError: mpdata не ответил или отказал.
+        httpx.HTTPError: MPData не ответил или отказал.
     """
     query = short_title(title).rstrip("…")
     found = _get(shop, "products", key, query=query, limit=FIRST_PRODUCTS)["products"]

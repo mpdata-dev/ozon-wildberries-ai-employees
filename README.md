@@ -190,7 +190,7 @@ curl -fsSL https://raw.githubusercontent.com/mpdata-dev/ozon-wildberries-ai-empl
 
 </details>
 
-**Цены конкурентов, по желанию.** Данные даёт наш сервис [mpdata](https://mpdata.dev/?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-ai-employees). Бесплатно 1 000 кредитов в месяц, без карты. Одна сводка берёт 1–3, так что хватит на каждое утро.
+**Цены конкурентов, по желанию.** Данные даёт наш сервис [MPData](https://mpdata.dev/?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-ai-employees). Бесплатно 1 000 кредитов в месяц, без карты. Одна сводка берёт 1–3, так что хватит на каждое утро.
 
 <img src="docs/day-6.svg" width="100%" alt="">
 
@@ -248,7 +248,7 @@ curl -fsSL https://raw.githubusercontent.com/mpdata-dev/ozon-wildberries-ai-empl
 
 - В Wildberries и Ozon уходят запросы с вашими ключами. Их отправляет открытая программа [marketplaces-mcp-ru](https://github.com/ilyautov/marketplaces-mcp-ru) Ильи Утова, версия закреплена.
 - В Telegram уходит сводка.
-- В mpdata, если вы ввели ключ, уходят название и артикул товара.
+- В MPData, если вы ввели ключ, уходят название и артикул товара.
 - В Claude, если вы согласились, уходят сводка и числа по товару. Ключей он не видит.
 
 Ключи лежат в файле `keys.json` обычным текстом, прочитать его может только ваш пользователь. Папку с ним никому не отправляйте.
