@@ -87,6 +87,8 @@ def test_product_ending_this_week_is_news(calculation):
     analysis = calculation.decompose.analyze([sold_out])
     news = supply_news(Shop.WILDBERRIES, analysis)
     assert "на складе 0 штук" in news.headline
+    assert "Возможная причина" not in compose([news])
+    assert "раскупили" not in compose([news])
     assert supply_note(analysis, "Подушка") == "Ещё кончился Плед."
     assert supply_note(analysis, "Плед") == ""
 

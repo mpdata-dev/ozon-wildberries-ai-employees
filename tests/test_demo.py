@@ -27,7 +27,7 @@ def test_demo_shows_what_hired_analyst_sends(shop, monkeypatch, tmp_path, capsys
 
     shown = capsys.readouterr().out
     assert plain_text(sent) in shown
-    assert "цифры выдуманы" in shown
+    assert shown.startswith("Пример\n")
     assert len(shop.messages) == 1
     assert list(home.iterdir()) == []
 
@@ -37,5 +37,5 @@ def test_demo_without_internet_says_what_to_do(monkeypatch, tmp_path):
         raise httpx.ConnectError("нет связи")
 
     monkeypatch.setattr(sales_drop, "load", refuse)
-    with pytest.raises(SystemExit, match="Проверьте интернет"):
+    with pytest.raises(SystemExit, match="Проверьте подключение к интернету"):
         run_demo(monkeypatch, tmp_path)

@@ -140,16 +140,13 @@ def supply_news(shop, analysis):
             f"{title}: осталось {number_text(row['остаток'])} шт.,"
             f" примерно на {days_text(row['дней'])}."
         )
-        cause = Cause(
-            f"уходит {demand} шт. в день, запас кончается.",
-            "оформите поставку или проверьте, что она уже едет.",
-        )
+        text = f"Уходит {demand} шт. в день, запас кончается."
+        action = "оформите поставку или проверьте, что она уже едет."
     else:
         headline = f"{title}: на складе 0 штук."
-        cause = Cause(
-            "товар раскупили, поэтому завтра заказов может не быть.",
-            f"{SOLD_OUT_ACTION}. Обычно заказывают {demand} шт. в день.",
-        )
+        text = "Завтра заказов может не быть."
+        action = f"{SOLD_OUT_ACTION}. Обычно заказывают {demand} шт. в день."
+    cause = Cause(text, action, explains_fall=False)
     summary = f"Заказы на {shop} в обычных пределах: {_shop_week(analysis)}."
     return News(shop, 0, headline, summary, cause)
 
@@ -195,7 +192,9 @@ def sold_out_cause(days_found, empty_days):
 def with_empty_stock(cause):
     """Причина в другом, но товара уже нет: первым делом поставка."""
     return Cause(
-        cause.text, f"{SOLD_OUT_ACTION}. Сейчас на складе 0 штук.", is_found=cause.is_found
+        cause.text,
+        f"{SOLD_OUT_ACTION}. Сейчас на складе 0 штук.",
+        explains_fall=cause.explains_fall,
     )
 
 
