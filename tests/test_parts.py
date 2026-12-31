@@ -194,8 +194,8 @@ def test_enter_skips_mpdata_after_cost_is_shown(tmp_path, monkeypatch, capsys):
 
     cli._ask_extras(keys, settings, workplace)
 
-    assert "1–3 кредита за сводку" in shown[0]
-    assert "90 в месяц" in shown[0]
+    assert "1–3 кредита за одну проверку цен" in shown[0]
+    assert "за 30 проверок это от 30 до 90" in shown[0]
     assert workplace.keys() == {}
     assert keys == {"mpdata_key": ""}
     assert settings.start == "09:00"

@@ -202,11 +202,10 @@ def _find_chat(token):
 def _ask_extras(keys, settings, workplace):
     print("\nЦены конкурентов, по желанию. Данные даёт MPData.")
     print("Есть бесплатный тариф, без карты.")
-    print("Расход: 1–3 кредита за сводку, при ежедневной это не больше 90 в месяц.")
+    print("Расход: 1–3 кредита за одну проверку цен, за 30 проверок это от 30 до 90.")
+    print("Цены смотрим, только когда причины падения в кабинете не видно.")
     old = workplace.keys().get("mpdata_key")
-    if old:
-        print("Ключ уже есть: Enter оставит его и этот расход, «-» уберёт.")
-    else:
+    if not old:
         print("Согласны на такой расход, вставьте ключ: https://app.mpdata.dev/keys?new=1")
         print("Не нужны, нажмите Enter.")
     keys["mpdata_key"] = _ask_secret("Ключ MPData", old)
