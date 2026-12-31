@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://mpdata.dev/?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-ai-employees"
+Homepage = "https://mpdata.dev/?utm_source=pypi&utm_medium=referral&utm_campaign=package&utm_content=ozon-wildberries-ai-employees"
 Repository = "https://github.com/mpdata-dev/ozon-wildberries-ai-employees"
 
 [project.scripts]

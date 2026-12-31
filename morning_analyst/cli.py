@@ -24,6 +24,10 @@ OZON_ADS_KEYS = {
     "ozon_ads_client_secret": "Реклама Ozon, Client Secret",
 }
 NOT_HIRED = "Утренний аналитик ещё не нанят. Наймите его: morning-analyst hire"
+MPDATA_KEY_URL = (
+    "https://app.mpdata.dev/keys?new=1&utm_source=github&utm_medium=referral"
+    "&utm_campaign=readme&utm_content=ozon-wildberries-ai-employees"
+)
 
 
 def main():
@@ -206,7 +210,7 @@ def _ask_extras(keys, settings, workplace):
     print("Цены смотрим, когда падение заказов может быть связано с конкурентами.")
     old = workplace.keys().get("mpdata_key")
     if not old:
-        print("Согласны на такой расход, вставьте ключ: https://app.mpdata.dev/keys?new=1")
+        print("Согласны на такой расход, вставьте ключ:", MPDATA_KEY_URL)
         print("Не нужны, нажмите Enter.")
     keys["mpdata_key"] = _ask_secret("Ключ MPData", old)
 
