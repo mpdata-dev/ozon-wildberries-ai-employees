@@ -188,7 +188,7 @@ curl -fsSL https://raw.githubusercontent.com/mpdata-dev/ozon-wildberries-ai-empl
 
 </details>
 
-**Цены конкурентов, по желанию.** Данные даёт наш сервис [MPData](https://mpdata.dev/?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-ai-employees). 1 000 кредитов в месяц бесплатно, без карты. Одна сводка берёт 1–3.
+**Цены конкурентов, по желанию.** Без них всё остальное работает. Данные даёт [MPData](https://mpdata.dev/?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-ai-employees). Есть бесплатный тариф, без карты.
 
 <img src="docs/day-6.svg" width="100%" alt="">
 
@@ -226,14 +226,7 @@ curl -fsSL https://raw.githubusercontent.com/mpdata-dev/ozon-wildberries-ai-empl
 
 ## Сколько это стоит
 
-Программа бесплатная.
-
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/cost-phone-dark.webp">
-  <source media="(max-width: 600px)" srcset="docs/cost-phone-light.webp">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/cost-dark.webp">
-  <img src="docs/cost-light.webp" width="100%" alt="Бесплатно: сам аналитик, токен Wildberries, ключ Ozon, бот в Telegram. По желанию: цены конкурентов, 1–3 кредита за сводку, и пояснение от Claude, один короткий запрос, когда заказы упали.">
-</picture>
+Программа бесплатная. Токен Wildberries, ключ Ozon и бот в Telegram тоже ничего не стоят. По желанию можно добавить цены конкурентов и пояснение от Claude.
 
 Цены конкурентов он смотрит, только когда в кабинете причины не видно. Пояснение Claude идёт из вашей подписки или по цене API. Все числа в сводке считает сама программа.
 
@@ -246,7 +239,7 @@ curl -fsSL https://raw.githubusercontent.com/mpdata-dev/ozon-wildberries-ai-empl
 
 - В Wildberries и Ozon уходят запросы с вашими ключами. Их отправляет открытая программа [marketplaces-mcp-ru](https://github.com/ilyautov/marketplaces-mcp-ru) Ильи Утова.
 - В Telegram уходит сводка.
-- В MPData, если вы ввели ключ, уходят название и артикул товара.
+- В сервис цен конкурентов, если вы ввели ключ, уходят название и артикул товара.
 - В Claude, если вы согласились, уходят сводка и числа по товару. Ключей он не видит.
 
 Ключи лежат в файле `keys.json` обычным текстом, прочитать его может только ваш пользователь. Папку с ним никому не отправляйте.

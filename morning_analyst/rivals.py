@@ -63,5 +63,6 @@ def _describe(shop, query, own_price, prices):
         return f"{place} среди первых {len(prices)} чужих товаров дешевле вашего нет."
     return (
         f"{place} дешевле вашего {len(cheaper)} из первых {len(prices)} чужих товаров:"
-        f" от {rubles(min(cheaper))}{PRICE_NOTE[shop]}, ваш {number_text(own_price)}\u00a0₽."
+        f" от {rubles(min(cheaper))}{PRICE_NOTE[shop]},"
+        f" ваш {number_text(own_price)}\u00a0₽{PRICE_NOTE[shop]}."
     )
