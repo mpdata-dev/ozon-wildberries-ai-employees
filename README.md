@@ -188,7 +188,7 @@ curl -fsSL https://raw.githubusercontent.com/mpdata-dev/ozon-wildberries-ai-empl
 
 </details>
 
-**Цены конкурентов, по желанию.** Без них всё остальное работает. Данные даёт [MPData](https://mpdata.dev/?utm_source=github&utm_medium=readme&utm_content=ozon-wildberries-ai-employees). Есть бесплатный тариф, без карты.
+**Цены конкурентов, по желанию.** Без них всё остальное работает. Данные даёт [MPData](https://mpdata.dev/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=ozon-wildberries-ai-employees). Есть бесплатный тариф, без карты.
 
 <img src="docs/day-6.svg" width="100%" alt="">
 
