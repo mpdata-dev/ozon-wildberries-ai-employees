@@ -9,8 +9,8 @@ from datetime import date, time
 import httpx
 import pytest
 
+from morning_analyst import cli, rivals, schedule, shift
 from morning_analyst import explain as explaining
-from morning_analyst import rivals, schedule, shift
 from morning_analyst.cabinet import Cabinet
 from morning_analyst.digest import (
     Calm,
@@ -27,7 +27,7 @@ from morning_analyst.digest import (
 from morning_analyst.ozon import Reports
 from morning_analyst.verdict import supply_news, supply_note
 from morning_analyst.wildberries import Ads, Findings, find_cause
-from morning_analyst.workplace import Workplace
+from morning_analyst.workplace import Settings, Workplace
 
 
 def product_row(cause, **weeks):
@@ -165,6 +165,40 @@ def test_rivals_skip_own_products(monkeypatch):
     text = rivals.compare(Shop.WILDBERRIES, "Плед", "1", "ключ")
     assert "дешевле вашего 1 из первых 2 чужих товаров" in text
     assert "1\u00a0590" in text
+
+
+def test_ozon_card_prices_are_both_marked(monkeypatch):
+    found = [
+        {"id": number, "special_price": price, "seller": {"id": number}}
+        for number, price in (("1", 2040), ("2", 1590))
+    ]
+    monkeypatch.setattr(rivals, "_get", lambda *_args, **_params: {"products": found})
+    text = rivals.compare(Shop.OZON, "Плед", "1", "ключ")
+    assert "1\u00a0590\u00a0₽ с картой" in text
+    assert "ваш 2\u00a0040\u00a0₽ с картой" in text
+
+
+def test_enter_skips_mpdata_after_cost_is_shown(tmp_path, monkeypatch, capsys):
+    shown = []
+
+    def press_enter(_prompt):
+        shown.append(capsys.readouterr().out)
+        return ""
+
+    workplace = Workplace(tmp_path / "analyst")
+    workplace.create()
+    monkeypatch.setattr(cli, "getpass", press_enter)
+    monkeypatch.setattr(cli.shutil, "which", lambda _name: None)
+    monkeypatch.setattr("builtins.input", lambda _prompt: "")
+    keys, settings = {}, Settings(chat_id=42)
+
+    cli._ask_extras(keys, settings, workplace)
+
+    assert "1–3 кредита за одну проверку цен" in shown[0]
+    assert "за 30 проверок это от 30 до 90" in shown[0]
+    assert workplace.keys() == {}
+    assert keys == {"mpdata_key": ""}
+    assert settings.start == "09:00"
 
 
 def test_mpdata_failure_is_named_in_message(monkeypatch):
