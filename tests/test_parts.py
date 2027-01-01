@@ -2,6 +2,7 @@
 
 import os
 import plistlib
+import re
 import stat
 import sys
 from datetime import date, time
@@ -178,23 +179,26 @@ def test_ozon_card_prices_are_both_marked(monkeypatch):
     assert "ваш 2\u00a0040\u00a0₽ с картой" in text
 
 
-def test_enter_skips_mpdata_after_key_link_is_shown(tmp_path, monkeypatch, capsys):
-    shown = []
+def test_mpdata_key_is_asked_at_once_and_enter_skips_it(tmp_path, monkeypatch, capsys):
+    shown, prompts = [], []
 
-    def press_enter(_prompt):
+    def press_enter(prompt):
         shown.append(capsys.readouterr().out)
+        prompts.append(prompt)
         return ""
 
     workplace = Workplace(tmp_path / "analyst")
     workplace.create()
     monkeypatch.setattr(cli, "getpass", press_enter)
     monkeypatch.setattr(cli.shutil, "which", lambda _name: None)
-    monkeypatch.setattr("builtins.input", lambda _prompt: "")
+    monkeypatch.setattr("builtins.input", press_enter)
     keys, settings = {}, Settings(chat_id=42)
 
     cli._ask_extras(keys, settings, workplace)
 
+    assert "Ключ MPData" in prompts[0]
     assert cli.MPDATA_KEY_URL in shown[0]
+    assert not re.search("кредит|расход|соглас", shown[0], re.IGNORECASE)
     assert workplace.keys() == {}
     assert keys == {"mpdata_key": ""}
     assert settings.start == "09:00"
