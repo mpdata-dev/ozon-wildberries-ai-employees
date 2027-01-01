@@ -154,7 +154,7 @@ curl -fsSL https://raw.githubusercontent.com/mpdata-dev/ozon-wildberries-ai-empl
 
 Хватит одной площадки и бота.
 
-**Ключи от кабинета правда нужны?** Да. Без них он не увидит заказы. Давайте ключи только на чтение. Вводите их в окне программы, на экране их не видно.
+Вводите ключи в окне программы, на экране их не видно.
 
 <details>
 <summary><b>Токен Wildberries, шаг за шагом</b></summary>
@@ -192,19 +192,6 @@ curl -fsSL https://raw.githubusercontent.com/mpdata-dev/ozon-wildberries-ai-empl
 
 <img src="docs/day-6.svg" width="100%" alt="">
 
-## Кабинет он только читает
-
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/rules-phone-dark.webp">
-  <source media="(max-width: 600px)" srcset="docs/rules-phone-light.webp">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/rules-dark.webp">
-  <img src="docs/rules-light.webp" width="100%" alt="Смотрит, но не трогает. Читает заказы, остатки, цены и рекламу. Не меняет цены, ставки, карточки и поставки.">
-</picture>
-
-Программа работает только на чтение, вот [список разрешённых вызовов](https://github.com/mpdata-dev/wb-ozon-seller-analyst/blob/main/hooks/allow_reads.py).
-
-<img src="docs/day-7.svg" width="100%" alt="">
-
 ## Команды
 
 | Команда | Что будет |
@@ -216,13 +203,13 @@ curl -fsSL https://raw.githubusercontent.com/mpdata-dev/ozon-wildberries-ai-empl
 | <img src="docs/mood-hire.webp" width="54" alt="" align="middle">&nbsp; `morning-analyst hire` | сменит ключи или время, Enter оставит прежнее |
 | <img src="docs/mood-fire.webp" width="54" alt="" align="middle">&nbsp; `morning-analyst fire` | уволит |
 
-Терминал пишет, что команды нет? Откройте новое окно. Нашли ошибку? [Напишите нам](https://github.com/mpdata-dev/ozon-wildberries-ai-employees/issues), только без токенов и ключей.
+Терминал пишет, что команды нет? Откройте новое окно. Нашли ошибку? [Напишите нам](https://github.com/mpdata-dev/ozon-wildberries-ai-employees/issues).
 
 **Нужно другое время?** Наберите `morning-analyst hire` и назовите его.
 
 **Не сработались?** Наберите `morning-analyst fire`: он уберёт за собой ключи и расписание. Токены потом отзовите в кабинетах, а саму программу удаляет `uv tool uninstall ozon-wildberries-ai-employees`.
 
-<img src="docs/day-8.svg" width="100%" alt="">
+<img src="docs/day-7.svg" width="100%" alt="">
 
 ## Сколько это стоит
 
@@ -242,7 +229,7 @@ curl -fsSL https://raw.githubusercontent.com/mpdata-dev/ozon-wildberries-ai-empl
 - В сервис цен конкурентов, если вы ввели ключ, уходят название и артикул товара.
 - В Claude, если вы согласились, уходят сводка и числа по товару. Ключей он не видит.
 
-Ключи лежат в файле `keys.json` обычным текстом, прочитать его может только ваш пользователь. Папку с ним никому не отправляйте.
+Ключи лежат в файле `keys.json` обычным текстом, прочитать его может только ваш пользователь.
 
 </details>
 

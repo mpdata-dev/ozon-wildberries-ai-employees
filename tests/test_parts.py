@@ -178,7 +178,7 @@ def test_ozon_card_prices_are_both_marked(monkeypatch):
     assert "ваш 2\u00a0040\u00a0₽ с картой" in text
 
 
-def test_enter_skips_mpdata_after_cost_is_shown(tmp_path, monkeypatch, capsys):
+def test_enter_skips_mpdata_after_key_link_is_shown(tmp_path, monkeypatch, capsys):
     shown = []
 
     def press_enter(_prompt):
@@ -194,8 +194,7 @@ def test_enter_skips_mpdata_after_cost_is_shown(tmp_path, monkeypatch, capsys):
 
     cli._ask_extras(keys, settings, workplace)
 
-    assert "1–3 кредита за одну проверку цен" in shown[0]
-    assert "за 30 проверок это от 30 до 90" in shown[0]
+    assert cli.MPDATA_KEY_URL in shown[0]
     assert workplace.keys() == {}
     assert keys == {"mpdata_key": ""}
     assert settings.start == "09:00"
